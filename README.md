@@ -1,2 +1,2 @@
 # aura-track
-Aura track - a health tracking web all by aura prosthetics 
+Aura track - a health tracking web  by aura prosthetics 
