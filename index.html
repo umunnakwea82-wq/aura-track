@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10283f">
+<title>Aura Track — Aura Prosthetics</title>
+<style>
+:root{--navy:#10283f;--navy2:#183b55;--teal:#159b91;--teal2:#dff5f1;--ink:#172b3a;--muted:#718291;--line:#e5edf1;--bg:#f4f8fa;--white:#fff;--red:#c65b62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh}
+header{background:var(--navy);color:white;padding:22px 24px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:#dff5f1;color:var(--teal);display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:20px;letter-spacing:1.4px;margin:0}.brand small{display:block;color:#b7d5dc;font-size:10px;letter-spacing:1.5px}.privacy{font-size:11px;color:#c5d7df;border:1px solid #496174;border-radius:99px;padding:6px 10px}
+.welcome{margin-top:25px}.welcome h2{font-size:clamp(22px,4vw,30px);margin:0 0 4px}.welcome p{margin:0;color:#c3d3dc}
+main{padding:22px 20px 48px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:20px}.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 15px;border-radius:12px;white-space:nowrap}.tab.active{background:var(--teal);border-color:var(--teal);color:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.metric-icon{width:34px;height:34px;border-radius:11px;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-size:18px}.metric-value{font-size:27px;font-weight:750;color:var(--navy);margin:14px 0 0;letter-spacing:-.7px}.metric-unit{font-size:12px;color:var(--muted);font-weight:500}.metric-foot{font-size:11px;color:var(--muted);margin-top:3px}
+.section{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;margin-top:17px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section h3{font-size:16px;margin:0;color:var(--navy)}.sub{font-size:12px;color:var(--muted)}
+.primary,.secondary,.danger{border:0;border-radius:11px;padding:10px 14px;font-weight:650}.primary{background:var(--teal);color:white}.primary:hover{background:#0e827a}.secondary{background:#edf4f6;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:650;color:#526575}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #dce6eb;border-radius:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #159b911a}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none!important}.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:13px}.record{display:grid;grid-template-columns:1fr auto;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.record:first-child{border-top:0}.record strong{color:var(--navy)}.record small{display:block;color:var(--muted);font-size:11px}.record-actions{display:flex;gap:6px;align-items:center}.record-actions button{font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:white;color:var(--muted)}
+.reminder{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:9px}.reminder strong{font-size:13px}.reminder small{display:block;color:var(--muted);font-size:11px}
+.notice{font-size:11px;color:#637786;background:#f0f6f7;border-radius:12px;padding:12px;margin-top:15px}.notice strong{color:var(--navy)}
+.chart-wrap{height:210px;position:relative}.chart-wrap canvas{width:100%;height:100%}
+footer{text-align:center;padding:10px 20px 25px;color:#8a9aa5;font-size:11px}
+@media(max-width:700px){.cards{grid-template-columns:1fr;gap:10px}.metric{padding:14px}.metric-value{font-size:24px}.grid2{grid-template-columns:1fr}main{padding:17px 14px 35px}header{padding:19px 17px 23px}.section{padding:16px}.privacy{font-size:10px}}
+</style>
+
+<style id="aura-playful-refresh">
+:root{
+ --navy:#173653;--navy2:#214d68;--teal:#19b6aa;--teal2:#e4f8f5;
+ --ink:#263b4b;--muted:#718596;--line:#e5eef1;--bg:#f3faf9;
+ --white:#fff;--mint:#dff6ee;--sky:#e9f4ff;--peach:#fff0e5;--lav:#f1edff;
+}
+body{background:radial-gradient(circle at 5% 0%,#e5f7f3 0,transparent 28%),linear-gradient(180deg,#f7fbff 0%,#f1faf8 100%);color:var(--ink)}
+.app{max-width:1060px!important}
+header{background:linear-gradient(135deg,#153650 0%,#1d5570 68%,#168f8c 100%)!important;border-radius:0 0 30px 30px!important;box-shadow:0 12px 30px rgba(22,65,86,.13)}
+header .welcome{padding-top:25px!important;padding-bottom:30px!important}
+header .welcome h2{font-size:clamp(27px,5vw,38px)!important;letter-spacing:-.8px}
+header .welcome p{font-size:15px!important;line-height:1.6;color:#e0f2f4!important}
+.brand .logo{border-radius:14px!important;box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.privacy{background:rgba(255,255,255,.14)!important;color:#efffff!important;border:1px solid rgba(255,255,255,.18)}
+.tabs{background:#fff!important;border:1px solid #e7eff2!important;border-radius:18px!important;padding:7px!important;box-shadow:0 6px 22px rgba(25,65,80,.06)!important;gap:6px!important}
+.tab{border-radius:12px!important;font-weight:700!important;padding:11px 14px!important;transition:.2s ease}
+.tab.active{background:#dff6f1!important;color:#116e70!important;box-shadow:inset 0 0 0 1px #c4ece5}
+.section,.metric{border:1px solid #e6eff1!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(31,75,92,.055)!important;background:rgba(255,255,255,.96)!important}
+.metric{padding:20px!important;position:relative;overflow:hidden}
+.metric:nth-child(1){background:linear-gradient(145deg,#fff 65%,#e8f8f5)!important}
+.metric:nth-child(2){background:linear-gradient(145deg,#fff 65%,#edf5ff)!important}
+.metric:nth-child(3){background:linear-gradient(145deg,#fff 65%,#fff2e9)!important}
+.metric-icon{border-radius:13px!important;background:#e3f7f3!important;color:#108d83!important}
+.metric-value{font-weight:800!important;letter-spacing:-.8px;color:#173653!important}
+.section{padding:21px!important;margin-top:18px!important}
+.section h3{font-size:18px!important;letter-spacing:-.2px}
+.sub,.metric-foot{line-height:1.5!important}
+button,.primary,.secondary{border-radius:13px!important;font-weight:750!important;transition:transform .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(135deg,#19b6aa,#11958f)!important;box-shadow:0 6px 15px rgba(25,182,170,.2)!important}
+.secondary{background:#eef8f7!important;color:#176b6b!important;border:1px solid #d8eeeb!important}
+input,select{border-radius:12px!important;border:1px solid #dce9ec!important;background:#fbfefe!important;padding:12px!important}
+input:focus,select:focus{outline:3px solid rgba(25,182,170,.14)!important;border-color:#19b6aa!important}
+.record,.reminder{border:1px solid #e7eff1!important;border-radius:14px!important;padding:13px!important;margin:9px 0!important;background:#fcfefe!important}
+.notice{border-radius:15px!important;background:#f0faf8!important;border:1px solid #d5efea!important;color:#45636e!important;padding:14px!important}
+.empty{border:1px dashed #cfe4e3!important;border-radius:15px!important;background:#f8fcfb!important;padding:22px!important;color:#718596!important}
+.chart-wrap{border-radius:16px!important;background:linear-gradient(180deg,#f9fdfd,#fff)!important;padding:10px}
+footer{color:#8296a3!important;padding:24px!important}
+@media(max-width:620px){
+ header{border-radius:0 0 24px 24px!important}
+ .tabs{overflow-x:auto!important;white-space:nowrap}
+ .tab{padding:10px 12px!important;font-size:13px}
+ .metric{padding:15px!important;border-radius:18px!important}
+ .section{padding:16px!important;border-radius:18px!important}
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">✚</div><div><h1>AURA TRACK</h1><small>BY AURA PROSTHETICS</small></div></div>
+  <span class="privacy">● Saved on this device</span>
+ </div>
+ <div class="welcome"><h2>A little check-in goes a long way. ✨</h2><p>Your readings, your reminders, all in one happy little space.</p></div>
+</header>
+<main>
+ <div class="notice" style="margin:18px 0 12px;border-radius:16px"><strong>Hey, welcome!</strong> 🌿 No pressure — just keep track of your readings at your own pace.</div>
+ <nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-tab="dashboard">Your space</button>
+  <button class="tab" data-tab="add">Add a reading</button>
+  <button class="tab" data-tab="history">History</button>
+  <button class="tab" data-tab="reminders">Reminders</button>
+ </nav>
+
+ <section id="dashboard">
+  <div class="cards">
+   <article class="metric"><div class="metric-head"><span>Blood pressure</span><span class="metric-icon">♥</span></div><div class="metric-value" id="bpValue">—/— <span class="metric-unit">mmHg</span></div><div class="metric-foot" id="bpDate">No readings yet</div></article>
+   <article class="metric"><div class="metric-head"><span>Blood sugar</span><span class="metric-icon">◉</span></div><div class="metric-value" id="glucoseValue">— <span class="metric-unit">mg/dL</span></div><div class="metric-foot" id="glucoseDate">No readings yet</div></article>
+   <article class="metric"><div class="metric-head"><span>Heart rate</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="hrValue">— <span class="metric-unit">bpm</span></div><div class="metric-foot" id="hrDate">No readings yet</div></article>
+  </div>
+  <div class="section"><div class="section-head"><div><h3>Your latest check-ins</h3><div class="sub">Here's what you've logged lately.</div></div><button class="secondary" onclick="showTab('history')">View history</button></div><div id="recentList" class="empty">Your check-ins will pop up here.</div></div>
+  <div class="section"><div class="section-head"><div><h3>Your progress</h3><div class="sub">See how your readings change over time.</div></div></div><div class="chart-wrap"><canvas id="trendChart" aria-label="Recent measurement trend chart"></canvas></div><div class="sub">The chart connects your recorded values; it does not indicate whether a result is healthy or unhealthy.</div></div>
+ </section>
+
+ <section id="add" class="hidden">
+  <div class="section" style="margin-top:0"><div class="section-head"><div><h3>Add today's reading</h3><div class="sub">Got a reading? Pop it in here.</div></div></div>
+   <form id="readingForm">
+    <div class="field"><label for="kind">Measurement type</label><select id="kind"><option value="bp">Blood pressure</option><option value="glucose">Blood sugar</option><option value="hr">Heart rate</option></select></div>
+    <div id="bpFields" class="grid2"><div class="field"><label for="systolic">Systolic (top number), mmHg</label><input id="systolic" type="number" min="1" max="350" placeholder="e.g. 120"></div><div class="field"><label for="diastolic">Diastolic (bottom number), mmHg</label><input id="diastolic" type="number" min="1" max="250" placeholder="e.g. 80"></div></div>
+    <div id="glucoseFields" class="hidden"><div class="grid2"><div class="field"><label for="glucose">Blood sugar</label><input id="glucose" type="number" min="0" step="0.1" placeholder="e.g. 95"></div><div class="field"><label for="glucoseUnit">Unit</label><select id="glucoseUnit"><option value="mg/dL">mg/dL</option><option value="mmol/L">mmol/L</option></select></div></div><div class="field"><label for="glucoseContext">When was it measured?</label><select id="glucoseContext"><option value="Not specified">Not specified</option><option value="Fasting">Fasting</option><option value="Before meal">Before meal</option><option value="After meal">After meal</option><option value="Random">Random</option></select></div></div>
+    <div id="hrFields" class="hidden"><div class="field"><label for="heartRate">Heart rate (bpm)</label><input id="heartRate" type="number" min="1" max="300" placeholder="e.g. 72"></div></div>
+    <div class="grid2"><div class="field"><label for="date">Date</label><input id="date" type="date" required></div><div class="field"><label for="time">Time</label><input id="time" type="time" required></div></div>
+    <div class="field"><label for="notes">Notes (optional)</label><input id="notes" maxlength="160" placeholder="e.g. after resting for 5 minutes"></div>
+    <div class="form-actions"><button class="primary" type="submit">Save my reading</button><button class="secondary" type="reset">Clear form</button></div>
+   </form>
+  </div>
+  <div class="notice"><strong>Important:</strong> Aura Track stores entries; it does not diagnose, interpret readings, or replace advice from a qualified healthcare professional. Use a properly maintained device and follow its instructions.</div>
+ </section>
+
+ <section id="history" class="hidden">
+  <div class="section" style="margin-top:0"><div class="section-head"><div><h3>Your past readings</h3><div class="sub">Everything you've saved, all together.</div></div><button class="secondary" id="exportBtn">Download my records</button></div>
+   <div class="field"><label for="filter">Show me</label><select id="filter"><option value="all">Everything</option><option value="bp">Blood pressure</option><option value="glucose">Blood sugar</option><option value="hr">Heart rate</option></select></div>
+   <div id="historyList" class="empty">Nothing here just yet. Your readings will show up here.</div>
+  </div>
+  <div class="notice">If this is a shared device, other people who can access the browser profile may be able to see these records. Export anything you want to keep before clearing browser data.</div>
+ </section>
+
+ <section id="reminders" class="hidden">
+  <div class="section" style="margin-top:0"><div class="section-head"><div><h3>Friendly reminders</h3><div class="sub">A little nudge when it's time to check in.</div></div></div>
+   <form id="reminderForm">
+    <div class="field"><label for="reminderType">Reminder for</label><select id="reminderType"><option>Blood pressure</option><option>Blood sugar</option><option>Heart rate</option><option>General health check-in</option></select></div>
+    <div class="grid2"><div class="field"><label for="reminderTime">Time</label><input type="time" id="reminderTime" required></div><div class="field"><label for="reminderDays">Repeat</label><select id="reminderDays"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="once">One time today</option></select></div></div>
+    <div class="form-actions"><button class="primary" type="submit">Add reminder</button><button class="secondary" type="button" id="notifyBtn">Turn on reminders</button></div>
+   </form>
+   <div id="reminderList" style="margin-top:16px"><div class="empty">No reminders yet. Add one when you're ready!</div></div>
+  </div>
+  <div class="notice"><strong>Reminder note:</strong> Notifications work only when this page is open, your browser permits notifications, and your device allows them. Aura Track does not send medical alerts or emergency warnings. Follow any schedule given by your healthcare professional.</div>
+ </section>
+</main>
+<footer>Aura Track · Aura Prosthetics · Your friendly health tracker</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='auraTrack_readings_v1', REMINDERS='auraTrack_reminders_v1';
+let readings=load(STORE,[]), reminders=load(REMINDERS,[]);
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(readings));localStorage.setItem(REMINDERS,JSON.stringify(reminders))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['dashboard','add','history','reminders'].forEach(id=>$(id).classList.toggle('hidden',id!==name));if(name==='dashboard')drawChart();if(name==='history')renderHistory();if(name==='reminders')renderReminders()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('kind').addEventListener('change',()=>{let k=$('kind').value;$('bpFields').classList.toggle('hidden',k!=='bp');$('glucoseFields').classList.toggle('hidden',k!=='glucose');$('hrFields').classList.toggle('hidden',k!=='hr')});
+const now=new Date();$('date').value=now.toLocaleDateString('en-CA');$('time').value=now.toTimeString().slice(0,5);
+$('readingForm').addEventListener('submit',e=>{e.preventDefault();let k=$('kind').value;let r={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),kind:k,date:$('date').value,time:$('time').value,notes:$('notes').value.trim()};
+if(k==='bp'){r.sys=Number($('systolic').value);r.dia=Number($('diastolic').value);if(!r.sys||!r.dia||r.sys<1||r.dia<1){alert('Enter both blood pressure numbers.');return}}
+if(k==='glucose'){r.value=Number($('glucose').value);r.unit=$('glucoseUnit').value;r.context=$('glucoseContext').value;if(!Number.isFinite(r.value)||r.value<=0){alert('Enter a valid glucose reading.');return}}
+if(k==='hr'){r.value=Number($('heartRate').value);if(!r.value||r.value<1){alert('Enter a valid heart rate.');return}}
+readings.push(r);persist();$('readingForm').reset();$('date').value=new Date().toLocaleDateString('en-CA');$('time').value=new Date().toTimeString().slice(0,5);$('kind').dispatchEvent(new Event('change'));renderAll();showTab('dashboard')});
+function label(r){return r.kind==='bp'?`Blood pressure · ${r.sys}/${r.dia} mmHg`:r.kind==='glucose'?`Blood sugar · ${r.value} ${r.unit} (${r.context})`:`Heart rate · ${r.value} bpm`}
+function dateLabel(r){let d=new Date(r.date+'T'+(r.time||'00:00'));return isNaN(d)?r.date:d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}
+function sorted(){return [...readings].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time))}
+function latest(k){return sorted().find(r=>r.kind===k)}
+function renderMetric(k,id,dateId){let r=latest(k);$(id).innerHTML=!r?(k==='bp'?'—/—': '—')+` <span class="metric-unit">${k==='bp'?'mmHg':k==='glucose'?'mg/dL':'bpm'}</span>`:k==='bp'?`${r.sys}/${r.dia} <span class="metric-unit">mmHg</span>`:`${r.value} <span class="metric-unit">${k==='glucose'?r.unit:'bpm'}</span>`;$(dateId).textContent=r?dateLabel(r):'No readings yet'}
+function recordHTML(r){return `<div class="record"><div><strong>${esc(label(r))}</strong><small>${esc(dateLabel(r))}${r.notes?' · '+esc(r.notes):''}</small></div><div class="record-actions"><button onclick="deleteReading('${r.id}')">Delete</button></div></div>`}
+function renderAll(){renderMetric('bp','bpValue','bpDate');renderMetric('glucose','glucoseValue','glucoseDate');renderMetric('hr','hrValue','hrDate');let list=sorted().slice(0,5);$('recentList').innerHTML=list.length?list.map(recordHTML).join(''):'<div class="empty">Your check-ins will pop up here.</div>';renderHistory();drawChart()}
+function renderHistory(){let f=$('filter').value;let list=sorted().filter(r=>f==='all'||r.kind===f);$('historyList').innerHTML=list.length?list.map(recordHTML).join(''):'<div class="empty">Nothing here just yet. Your readings will show up here.</div>'}
+$('filter').addEventListener('change',renderHistory);
+function deleteReading(id){if(confirm('Delete this saved measurement?')){readings=readings.filter(r=>r.id!==id);persist();renderAll()}}
+$('exportBtn').addEventListener('click',()=>{let rows=[['Type','Value','Unit','Context','Date','Time','Notes'],...sorted().map(r=>[r.kind,r.kind==='bp'?`${r.sys}/${r.dia}`:r.value,r.kind==='bp'?'mmHg':r.kind==='glucose'?r.unit:'bpm',r.context||'',r.date,r.time,r.notes||''])];let csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aura-track-readings.csv';a.click();URL.revokeObjectURL(a.href)});
+function drawChart(){let c=$('trendChart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let types=[{k:'bp',name:'Systolic BP',color:'#159b91',get:r=>r.sys},{k:'glucose',name:'Glucose',color:'#397bb5',get:r=>r.value},{k:'hr',name:'Heart rate',color:'#b17a40',get:r=>r.value}];let left=32,right=10,top=20,bottom=30;ctx.font='11px system-ui';ctx.fillStyle='#718291';ctx.fillText('Recent values (separate scales)',left,12);types.forEach((t,i)=>{let arr=sorted().filter(r=>r.kind===t.k).slice(0,8).reverse();if(!arr.length)return;let max=Math.max(...arr.map(t.get)),min=Math.min(...arr.map(t.get));if(max===min){max+=1;min=Math.max(0,min-1)}let xstep=(w-left-right)/Math.max(1,arr.length-1);ctx.strokeStyle=t.color;ctx.lineWidth=2;ctx.beginPath();arr.forEach((r,j)=>{let x=left+j*xstep,y=top+(h-top-bottom)*(1-(t.get(r)-min)/(max-min));j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();arr.forEach((r,j)=>{let x=left+j*xstep,y=top+(h-top-bottom)*(1-(t.get(r)-min)/(max-min));ctx.fillStyle=t.color;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()})});let x=left;types.forEach(t=>{ctx.fillStyle=t.color;ctx.fillRect(x,h-15,8,8);ctx.fillStyle='#536575';ctx.fillText(t.name,x+12,h-7);x+=Math.min(130,ctx.measureText(t.name).width+28)})}
+window.addEventListener('resize',drawChart);
+$('reminderForm').addEventListener('submit',e=>{e.preventDefault();let r={id:String(Date.now()),type:$('reminderType').value,time:$('reminderTime').value,days:$('reminderDays').value,enabled:true,lastFired:''};reminders.push(r);persist();renderReminders();e.target.reset()});
+function renderReminders(){$('reminderList').innerHTML=reminders.length?reminders.map(r=>`<div class="reminder"><div><strong>${esc(r.type)}</strong><small>${esc(r.time)} · ${r.days==='daily'?'Every day':r.days==='weekdays'?'Weekdays':'One time today'} · ${r.enabled?'On':'Paused'}</small></div><div class="record-actions"><button onclick="toggleReminder('${r.id}')">${r.enabled?'Pause':'Enable'}</button><button onclick="deleteReminder('${r.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No reminders yet. Add one when you're ready!</div>'}
+function toggleReminder(id){let r=reminders.find(x=>x.id===id);if(r)r.enabled=!r.enabled;persist();renderReminders()}
+function deleteReminder(id){reminders=reminders.filter(x=>x.id!==id);persist();renderReminders()}
+$('notifyBtn').addEventListener('click',async()=>{if(!('Notification'in window)){alert('This browser does not support notifications.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifications enabled. Keep Aura Track open for reminders.':'Notifications were not enabled. You can still view your reminders in the app.')});
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let d=new Date(),day=d.getDay(),today=d.toLocaleDateString('en-CA'),time=d.toTimeString().slice(0,5);reminders.forEach(r=>{let dayOK=r.days==='daily'||(r.days==='weekdays'&&day>=1&&day<=5)||(r.days==='once'&&r.onceDate===today);if(r.enabled&&r.time===time&&dayOK&&r.lastFired!==today){new Notification('Aura Track reminder',{body:'It's time for your '+r.type.toLowerCase()+' check-in. You've got this!'});r.lastFired=today;if(r.days==='once')r.enabled=false;persist();renderReminders()}})}
+setInterval(checkReminders,20000);
+renderAll();renderReminders();$('kind').dispatchEvent(new Event('change'));
+</script>
+</body>
+</html>
